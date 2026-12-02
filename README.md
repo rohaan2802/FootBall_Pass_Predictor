@@ -4,7 +4,7 @@
 
 **A reproducible Java case study that ranks likely football pass receivers from spatial tracking snapshots.**
 
-[![Java](https://img.shields.io/badge/Java-8%2B-0b6e4f?style=for-the-badge&logo=openjdk&logoColor=white)](https://github.com/rohaan2802/football_pass_predictor)
+[![Java](https://img.shields.io/badge/Java-8%2B-0b6e4f?style=for-the-badge&logo=openjdk&logoColor=white)](https://github.com/rohaan2802/FootBall_Pass_Predictor)
 [![Data](https://img.shields.io/badge/Pass_rows-12%2C124-168b70?style=for-the-badge&logo=databricks&logoColor=white)](docs/DATASET.md)
 [![Evaluation](https://img.shields.io/badge/Eligible_rows-12%2C123-205493?style=for-the-badge&logo=chartdotjs&logoColor=white)](reports/verified_metrics.csv)
 [![Checks](https://img.shields.io/badge/Focused_checks-9-9b5d13?style=for-the-badge&logo=checkmarx&logoColor=white)](src/test/java/sports/PredictorTests.java)
@@ -22,8 +22,8 @@
 
 | What | Link |
 |---|---|
-| Repository | [https://github.com/rohaan2802/football_pass_predictor](https://github.com/rohaan2802/football_pass_predictor) |
-| GitHub Pages | [https://rohaan2802.github.io/football_pass_predictor/](https://rohaan2802.github.io/football_pass_predictor/) |
+| Repository | [https://github.com/rohaan2802/FootBall_Pass_Predictor](https://github.com/rohaan2802/FootBall_Pass_Predictor) |
+| GitHub Pages | [https://rohaan2802.github.io/FootBall_Pass_Predictor/](https://rohaan2802.github.io/FootBall_Pass_Predictor/) |
 | MLSA18 pass prediction challenge | [https://dtai.cs.kuleuven.be/events/MLSA18/challenge.php](https://dtai.cs.kuleuven.be/events/MLSA18/challenge.php) |
 
 ## Contents
@@ -77,19 +77,19 @@ Cross-team recorded receivers remain in the denominator. A teammate-only ranker 
 | Behaviour checks | `src/test/java/sports/PredictorTests.java` | Geometry, parser rejection, candidate filtering and grouping invariants |
 | Dataset | `data/` | Runtime CSV, equivalent XLS review copy and included licence |
 | Windows commands | `scripts/` | Build, run and test entry points |
-| VS Code workspace | `football_pass_predictor.code-workspace` | Opens the maintained Java source and hides generated classes |
+| VS Code workspace | `FootBall_Pass_Predictor.code-workspace` | Opens the maintained Java source and hides generated classes |
 | Saved evidence | `reports/` | Current metrics, group sizes, error samples and demo ranking |
 | Documentation | `docs/DATASET.md`, `docs/METHODS.md`, `docs/VERIFICATION.md`, `docs/ARCHIVE.md` | Data comparison, methods, check record and source-layout note |
 | GitHub Pages site | `docs/index.html` | Responsive case study with 24-figure gallery |
 | Figure generator | `tools/generate_figures.py` | Rebuilds figures and published report copies from project artifacts |
 
 ```text
-football_pass_predictor/
+FootBall_Pass_Predictor/
 ├── data/                 # CSV, XLS review copy, included licence
 ├── docs/                 # Pages site, docs and visual assets
 ├── reports/              # Reproducible local-run outputs
 ├── scripts/              # build.bat, run.bat, test.bat
-├── football_pass_predictor.code-workspace  # optional VS Code project file
+├── FootBall_Pass_Predictor.code-workspace  # optional VS Code project file
 ├── src/main/java/sports/ # MainPassPredictor, Pass, Player
 ├── src/test/java/sports/ # focused checks
 └── tools/                # evidence-figure generator

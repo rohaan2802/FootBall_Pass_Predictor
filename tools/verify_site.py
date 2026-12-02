@@ -40,8 +40,8 @@ assert len(full_hashes) == len(preview_hashes) == 24
 links_section = site.split('<section id="links">', 1)[1].split("</section>", 1)[0]
 table_links = re.findall(r'<a href="(https://[^"]+)"', links_section)
 assert table_links == [
-    "https://github.com/rohaan2802/football_pass_predictor",
-    "https://rohaan2802.github.io/football_pass_predictor/",
+    "https://github.com/rohaan2802/FootBall_Pass_Predictor",
+    "https://rohaan2802.github.io/FootBall_Pass_Predictor/",
     "https://dtai.cs.kuleuven.be/events/MLSA18/challenge.php",
 ]
 ids = set(re.findall(r'\bid="([^"]+)"', site))

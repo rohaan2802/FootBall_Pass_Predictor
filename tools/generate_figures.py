@@ -104,7 +104,7 @@ def card(draw, box, heading, body, accent=GREEN):
 
 
 def footer(draw, label):
-    draw.text((76, 853), "football_pass_predictor  •  verified local artifact  •  " + label, fill=MUTED, font=F_SMALL)
+    draw.text((76, 853), "FootBall_Pass_Predictor  •  verified local artifact  •  " + label, fill=MUTED, font=F_SMALL)
 
 
 def pitch(draw, box, players, sender=None, receiver=None, ranked=()):
