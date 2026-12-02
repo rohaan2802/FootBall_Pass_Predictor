@@ -1,0 +1,2 @@
+# Required only when regenerating docs/assets/figures from project artifacts.
+Pillow>=10.0

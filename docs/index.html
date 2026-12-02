@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A reproducible Java case study that ranks likely football pass receivers from tracking snapshots.">
+  <meta name="theme-color" content="#0b657a">
+  <title>Football Pass-Receiver Predictor</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="nav"><div class="container nav-inner">
+  <a class="brand" href="#overview" aria-label="Football Pass-Receiver Predictor home"><span class="brand-mark">⚽</span><span>Pass Receiver Predictor</span></a>
+  <button class="menu-button" id="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><svg class="menu-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+    <a href="#overview">Home</a><a href="#links">Links</a><a href="#contents">Guide</a><a href="#data">Data</a><a href="#workflow">Method</a><a href="#files">Files</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="#quality">Checks</a><a href="#gallery-section">Figures</a><a href="#run">Run</a><a href="#limits">Limits</a><a href="#author">Author</a>
+  </nav>
+  <button class="icon-button theme" id="theme" type="button" aria-label="Use dark theme"><svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg><svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg></button>
+</div></header>
+<main>
+  <section class="hero" id="overview"><div class="container">
+    <span class="eyebrow">⚽ Java · sports analytics · spatial heuristics</span>
+    <h1>Football Pass-Receiver Predictor</h1>
+    <p class="lead">A reproducible Java sports-analytics case study that ranks eligible football pass receivers from tracking snapshots. Explore the actual input, transparent scoring rules, saved metrics, visual evidence and limitations.</p>
+    <div class="badges" aria-label="Project badges"><a href="https://github.com/rohaan2802/football_pass_predictor"><img src="https://img.shields.io/badge/Language-Java-0b6e4f?style=for-the-badge&amp;logo=openjdk&amp;logoColor=white" alt="Language: Java" width="122" height="28"></a><a href="DATASET.md"><img src="https://img.shields.io/badge/Pass_rows-12%2C124-168b70?style=for-the-badge&amp;logo=databricks&amp;logoColor=white" alt="Pass rows: 12,124" width="152" height="28"></a><a href="assets/reports/verified_metrics.csv"><img src="https://img.shields.io/badge/Strategies-8-205493?style=for-the-badge&amp;logo=chartdotjs&amp;logoColor=white" alt="Strategies: 8" width="121" height="28"></a><a href="VERIFICATION.md"><img src="https://img.shields.io/badge/Focused_checks-9-9b5d13?style=for-the-badge&amp;logo=checkmarx&amp;logoColor=white" alt="Focused checks: 9" width="154" height="28"></a><a href="#gallery-section"><img src="https://img.shields.io/badge/Figures-24-235f82?style=for-the-badge&amp;logo=googlephotos&amp;logoColor=white" alt="Evidence figures: 24" width="130" height="28"></a></div>
+    <div class="hero-actions"><a class="button primary" href="#results">View verified results</a><a class="button ghost" href="#run">Build and run locally</a></div>
+    <div class="stats"><div class="stat"><b>12,124</b><span>CSV pass rows</span></div><div class="stat"><b>14</b><span>inferred formation groups</span></div><div class="stat"><b>8</b><span>documented strategies</span></div><div class="stat"><b>12,123</b><span>eligible evaluation rows</span></div></div>
+  </div></section>
+
+  <section id="links"><div class="container">
+    <p class="section-kicker">Project destinations</p><h2>Live Links</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">What</th><th scope="col">Link</th></tr></thead><tbody>
+      <tr><td>Repository</td><td><a href="https://github.com/rohaan2802/football_pass_predictor">https://github.com/rohaan2802/football_pass_predictor</a></td></tr>
+      <tr><td>GitHub Pages</td><td><a href="https://rohaan2802.github.io/football_pass_predictor/">https://rohaan2802.github.io/football_pass_predictor/</a></td></tr>
+      <tr><td>MLSA18 pass prediction challenge</td><td><a href="https://dtai.cs.kuleuven.be/events/MLSA18/challenge.php">https://dtai.cs.kuleuven.be/events/MLSA18/challenge.php</a></td></tr>
+    </tbody></table></div>
+  </div></section>
+
+  <section id="contents"><div class="container">
+    <p class="section-kicker">Guide</p><h2>Explore the project</h2>
+    <ol class="contents-list"><li><a href="#data">Dataset and licence</a></li><li><a href="#workflow">Method and design</a></li><li><a href="#files">Source and outputs</a></li><li><a href="#results">Verified results</a></li><li><a href="#demo">Real ranking demo</a></li><li><a href="#quality">Validation and checks</a></li><li><a href="#gallery-section">Evidence figures</a></li><li><a href="#run">Build and run</a></li><li><a href="#limits">Limits</a></li><li><a href="#author">Author</a></li></ol>
+  </div></section>
+
+  <section id="data"><div class="container">
+    <p class="section-kicker">Data contract</p><h2>One event, one tracking snapshot, clear rules.</h2>
+    <p class="intro">Each row supplies a start/end time, sender ID, recorded receiver ID, and x/y positions for up to 28 player slots. The strict loader accepts only the documented 60-column schema. A blank x/y pair means the player is absent; a half-complete pair is rejected.</p>
+    <div class="grid"><article class="card"><div class="icon">▦</div><h3>CSV runtime input</h3><p><code>data/passes.csv</code> has 12,124 rows and 60 columns. It is the only dataset consumed by the Java program.</p></article><article class="card"><div class="icon">▤</div><h3>XLS review copy</h3><p>The spreadsheet contains the same canonical 12,124 records. Its extra 196 columns are empty formatting, not additional features.</p></article><article class="card"><div class="icon">⚖</div><h3>Licence retained</h3><p>The included GPL-3 licence text remains beside both dataset representations under <code>data/</code>.</p></article></div>
+    <div class="table-wrap"><table><thead><tr><th>Field area</th><th>Meaning</th><th>Handling</th></tr></thead><tbody><tr><td><code>time_start</code>, <code>time_end</code></td><td>Event timing values</td><td>Parsed as long integers.</td></tr><tr><td><code>sender_id</code>, <code>receiver_id</code></td><td>Recorded event actors, IDs 1–28</td><td>Range checked before a <code>Pass</code> is created.</td></tr><tr><td><code>x_1…x_28</code>, <code>y_1…y_28</code></td><td>Pitch locations in centimetres</td><td>Blank paired coordinates mean off-pitch; incomplete pairs fail fast.</td></tr></tbody></table></div>
+    <p>See <a href="DATASET.md">dataset notes</a> for file sizes, the CSV/XLS comparison and data assumptions.</p>
+  </div></section>
+
+  <section id="workflow"><div class="container">
+    <p class="section-kicker">Engineering workflow</p><h2>From a strict parse to an auditable ranking.</h2>
+    <div class="flow" role="list"><div role="listitem"><span class="step-number">Step 01</span>CSV input</div><div role="listitem"><span class="step-number">Step 02</span>Validate</div><div role="listitem"><span class="step-number">Step 03</span>Build snapshot</div><div role="listitem"><span class="step-number">Step 04</span>Filter teammates</div><div role="listitem"><span class="step-number">Step 05</span>Infer groups</div><div role="listitem"><span class="step-number">Step 06</span>Rank candidates</div><div role="listitem"><span class="step-number">Step 07</span>Save reports</div></div>
+    <div class="two-col" style="margin-top:30px"><div><h3>Transparent features</h3><ul class="checks"><li>Euclidean sender-to-candidate distance.</li><li>Nearest opposing-player pressure inside 700 cm.</li><li>Opponent count inside a 682 cm crowding radius.</li><li>Opponents close to the open pass segment.</li><li>Two clearly labelled exploratory proxies: progression and sequence context.</li></ul></div><div><h3>Deterministic formation groups</h3><p>Each pass becomes a 56-value x/y formation vector. The program uses fixed K-means initialization and 12 fixed iterations to form 14 groups, then checks that every row is assigned exactly once.</p><p class="note"><strong>Interpretation boundary:</strong> these are inferred formation clusters. They reconcile the data into 14 deterministic buckets, but they are not claimed to be official match IDs.</p></div></div>
+    <details><summary>How strategy status is reported</summary><p>Nearest, pressure, lane and crowding rules are labelled as heuristics. Progression and sequence rules are explicitly exploratory because the dataset does not verify attack direction or official match identity. No rule is described as a learned model or held-out result.</p></details>
+    <p>Implementation detail and measurement definitions are documented in <a href="METHODS.md">methods notes</a>.</p>
+  </div></section>
+
+  <section id="files"><div class="container">
+    <p class="section-kicker">Repository map</p><h2>Maintained source, data and reproducible outputs.</h2>
+    <p class="intro">The Java program has no external runtime library. Its input CSV and dataset licence stay in <code>data/</code>; generated class files belong in ignored <code>build/</code>. The figures and saved reports make the result reviewable without running the application first.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Area</th><th scope="col">Path</th><th scope="col">Responsibility</th></tr></thead><tbody>
+      <tr><td>Source</td><td><code>src/main/java/sports/</code></td><td>Parser, spatial ranking, clustering, metrics and report writing.</td></tr>
+      <tr><td>Checks</td><td><code>src/test/java/sports/</code></td><td>Nine dependency-free behaviour checks.</td></tr>
+      <tr><td>Input and licence</td><td><code>data/</code></td><td>Runtime CSV, equivalent XLS review copy and licence text.</td></tr>
+      <tr><td>Commands</td><td><code>scripts/</code></td><td>Windows build, test and run entry points.</td></tr>
+      <tr><td>IDE workspace</td><td><code>football_pass_predictor.code-workspace</code></td><td>Opens the maintained Java layout in VS Code.</td></tr>
+      <tr><td>Saved evidence</td><td><code>reports/</code></td><td>Metrics, inferred-group counts, errors and a real ranking example.</td></tr>
+      <tr><td>Case study</td><td><code>docs/</code></td><td>Methods, dataset notes, this page and the 24-figure gallery.</td></tr>
+    </tbody></table></div>
+    <p>Read the <a href="METHODS.md">method definitions</a>, <a href="DATASET.md">dataset audit</a>, <a href="VERIFICATION.md">local verification record</a> and <a href="ARCHIVE.md">source-layout history</a> alongside the maintained code.</p>
+  </div></section>
+
+  <section id="results"><div class="container">
+    <p class="section-kicker">Fresh local evaluation</p><h2>Same denominator. Honest comparison.</h2>
+    <p class="intro">All strategies use 12,123 rows with a known sender and at least one on-field teammate. Cross-team recorded receivers remain in the denominator and become misses for a teammate-only ranker. The values below are descriptive measurements on the same data used to define the rules—not a held-out performance estimate.</p>
+    <div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Top-1</th><th>Top-2</th><th>Top-3</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Uniform baseline</td><td>8.29%</td><td>16.58%</td><td>24.87%</td><td>Expected uniform selection</td></tr><tr><td>Nearest teammate</td><td>27.45%</td><td>46.56%</td><td>58.05%</td><td>Heuristic</td></tr><tr><td>Nearest + pressure</td><td>32.83%</td><td>50.90%</td><td>61.82%</td><td>Heuristic</td></tr><tr><td>Pressure + passing lane</td><td>32.96%</td><td>51.02%</td><td>61.85%</td><td>Heuristic</td></tr><tr><td>Progression proxy</td><td>33.18%</td><td>51.69%</td><td>62.34%</td><td>Exploratory</td></tr><tr><td>Crowding-aware</td><td>32.91%</td><td>50.89%</td><td>61.73%</td><td>Heuristic</td></tr><tr><td>Crowding + lane</td><td>32.90%</td><td>50.94%</td><td>61.68%</td><td>Heuristic</td></tr><tr><td>Sequence proxy</td><td>32.80%</td><td>51.02%</td><td>61.78%</td><td>Exploratory</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>Baseline definition:</strong> uniform eligible-teammate selection has a stable expected Top-k rate. An intercepted or unavailable recorded receiver contributes zero hit probability while remaining in the same denominator.</div>
+    <div class="two-col"><article class="card"><h3>Saved evidence</h3><p><a href="assets/reports/verified_metrics.csv">Metrics CSV</a>, <a href="assets/reports/inferred_group_counts.csv">group counts</a>, <a href="assets/reports/error_samples.csv">error samples</a> and <a href="assets/reports/demo_receiver_ranking.txt">demo ranking</a> are generated by a fresh local run.</p></article><article class="card"><h3>What is not claimed</h3><p>No official match mapping, attack-direction label, external validation split or deployment-grade prediction claim is made from this data alone.</p></article></div>
+  </div></section>
+
+  <section id="demo"><div class="container">
+    <p class="section-kicker">Recorded example</p><h2>A real pass, with a visible miss.</h2>
+    <p class="intro">The demo selects a complete row from <code>data/passes.csv</code>. In inferred group 1, sender 26 passed to recorded receiver 18. The Crowding + lane heuristic ranked player 21 first and player 18 second. This example is kept because it exposes the ranking honestly, not because it is a selected success.</p>
+    <div class="grid"><article class="card"><h3>Input</h3><p>Sender: player 26. Recorded receiver: player 18. The same row provides on-pitch positions for the candidate and opponent sets.</p></article><article class="card"><h3>Top-three ranking</h3><p>1. Player 21 · 2. Player 18 · 3. Player 25. The recorded target appears at rank two.</p></article><article class="card"><h3>Interpretation</h3><p>Top-1 misses; Top-2 and Top-3 hit. This is a descriptive result from one tracking snapshot, not a calibrated probability.</p></article></div>
+    <p>Inspect the <a href="assets/reports/demo_receiver_ranking.txt">full saved ranking</a> and <a href="assets/reports/error_samples.csv">error examples</a>.</p>
+  </div></section>
+
+  <section id="quality"><div class="container">
+    <p class="section-kicker">Validation and checks</p><h2>Small decisions that keep the results inspectable.</h2>
+    <p class="intro">A receiver ranking is only meaningful when each player's position maps to the right column and every strategy sees the same measurement population. The code checks those assumptions before reporting percentages.</p>
+    <div class="grid"><article class="card"><div class="icon">✓</div><h3>Strict input contract</h3><p>All 60 header names, row widths, player IDs, numeric fields and coordinate pairs are validated. Non-finite coordinates are rejected.</p></article><article class="card"><div class="icon">◎</div><h3>Fair denominator</h3><p>Intercepted and unavailable recorded receivers remain in the eligible-row denominator. The uniform baseline gives them zero expected hit probability.</p></article><article class="card"><div class="icon">▣</div><h3>Group integrity</h3><p>Each parsed pass must occur exactly once in the inferred formation partition; duplicate and missing object identities fail the check.</p></article></div>
+    <div class="two-col" style="margin-top:24px"><article class="card"><h3>Check a new CSV without changing reports</h3><p>Run <code>scripts\run.bat --validate-only --data path\to\passes.csv</code>. The command checks the schema and all rows, prints the row count, then exits before clustering or writing evidence files.</p></article><article class="card"><h3>What was verified locally</h3><p>Nine focused Java checks pass. The saved run reconciles all 12,124 rows into 14 inferred groups; 12,123 rows meet the ranking denominator. The <a href="VERIFICATION.md">verification record</a> lists commands, dataset hashes and browser checks.</p></article></div>
+  </div></section>
+
+  <section id="gallery-section"><div class="container">
+    <p class="section-kicker">Evidence gallery</p><h2>24 figures derived from the project artifacts.</h2>
+    <p class="intro">Each figure has a matching full image, preview, heading and caption in the README. Search or filter without losing the original 24-figure order.</p>
+    <div class="gallery-toolbar"><label class="search" for="figure-search"><span aria-hidden="true">⌕</span><input id="figure-search" type="search" placeholder="Search figure titles and categories" autocomplete="off"></label><div class="filters" aria-label="Figure categories"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="data" aria-pressed="false">Data</button><button class="chip" type="button" data-filter="method" aria-pressed="false">Method</button><button class="chip" type="button" data-filter="results" aria-pressed="false">Results</button><button class="chip" type="button" data-filter="verification" aria-pressed="false">Verification</button></div></div>
+    <div class="gallery" id="gallery" aria-live="polite"></div><p class="no-results" id="no-results">No figures match this search and filter.</p>
+  </div></section>
+
+  <section id="run"><div class="container">
+    <p class="section-kicker">Reproduce locally</p><h2>Compile, test and regenerate the evidence.</h2>
+    <div class="two-col"><div class="command-group"><div class="command-heading"><h3>Windows</h3><button class="copy-command" type="button" aria-label="Copy Windows commands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div><div class="code-wrap"><pre>scripts\build.bat
+scripts\test.bat
+scripts\run.bat
+scripts\run.bat --validate-only
+python tools\generate_figures.py</pre></div><p><code>run.bat</code> writes the reports used by the README and page. The generated Java build directory is ignored and can be rebuilt at any time.</p></div><div class="command-group"><div class="command-heading"><h3>macOS / Linux</h3><button class="copy-command" type="button" aria-label="Copy macOS and Linux commands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div><div class="code-wrap"><pre>mkdir -p build
+javac -encoding UTF-8 -d build $(find src/main/java -name '*.java')
+java -cp build sports.MainPassPredictor
+java -cp build sports.MainPassPredictor --validate-only
+python3 tools/generate_figures.py</pre></div><p>Use <code>--data path/to/passes.csv</code> to select another compatible input and <code>--reports directory</code> to write outputs elsewhere.</p></div></div>
+    <details><summary>Focused checks</summary><p><code>scripts/test.bat</code> checks geometry, malformed rows and headers, non-finite coordinates, same-team filtering, baseline misses, opponent exclusion and partition integrity. The last verified local outcome was: <strong>PASS: 9 focused predictor checks completed.</strong></p></details>
+  </div></section>
+
+  <section id="limits"><div class="container">
+    <p class="section-kicker">Evidence boundary</p><h2>What the results can and cannot establish.</h2>
+    <div class="grid"><article class="card"><h3>Inferred groups</h3><p>Fourteen deterministic formation clusters reconcile the rows, but no verified match identifiers establish that they equal the original fixtures.</p></article><article class="card"><h3>Same-data evaluation</h3><p>The rules were informed by this dataset. These Top-k rates are descriptive measurements, not held-out or deployment-grade estimates.</p></article><article class="card"><h3>Missing football context</h3><p>Tracking snapshots do not identify intended target, ball flight, play state or tactical instructions. Progression and sequence rules remain exploratory proxies.</p></article></div>
+    <p>A stronger future evaluation would use verified match metadata and a time-aware holdout, with rule selection completed before testing. The current source and reports remain reproducible without claiming that future result.</p>
+  </div></section>
+
+  <section id="author"><div class="container">
+    <p class="section-kicker">Author</p><h2>Project ownership</h2>
+    <div class="author"><div class="avatar" aria-hidden="true">MR</div><div><h3>M. Rohaan</h3><p class="intro">Repository owner and project maintainer. The local Git author and remote repository identify the account as <a href="https://github.com/rohaan2802">@rohaan2802</a>.</p><p><a class="button primary" href="https://github.com/rohaan2802/football_pass_predictor">Open repository</a></p></div></div>
+  </div></section>
+</main>
+<footer><div class="container">Football Pass-Receiver Predictor · Java spatial-ranking case study · Documentation and reproducible project files are included in the repository.</div></footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 12 7l8 8"/></svg></button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-dialog"><div class="modal-toolbar"><strong id="modal-title">Figure</strong><div class="modal-controls"><button class="icon-button" id="zoom-modal" type="button" aria-label="Toggle zoom" aria-pressed="false">⌕</button><button class="icon-button" id="close-modal" type="button" aria-label="Close figure">✕</button></div></div><button class="icon-button previous" id="previous-modal" type="button" aria-label="Previous figure">←</button><div class="modal-stage"><img id="modal-image" src="" alt=""></div><button class="icon-button next" id="next-modal" type="button" aria-label="Next figure">→</button><div class="modal-caption">Use arrow keys for previous/next, + to zoom, Escape to close, and swipe on touch screens.</div></div></div>
+<script src="assets/site.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+# Java compilation and IDE state
+build/
+out/
+*.class
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Operating-system and tool caches
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+
+# Local verification scratch space
+_baseline_build/
+_tmp/

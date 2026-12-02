@@ -1,0 +1,22 @@
+FOOTBALL PASS-RECEIVER PREDICTOR — VERIFIED LOCAL RUN
+Dataset: data/passes.csv
+Rows: 12124
+Inferred groups: 14
+Partition total: 12124
+Missing sender coordinates: 1
+Missing receiver coordinates: 1
+Cross-team recorded receivers: 2077
+Evaluation denominator: 12123
+
+Uniform baseline — Top-1 8.29% | Top-2 16.58% | Top-3 24.87% | 12123 rows
+Nearest teammate — Top-1 27.45% | Top-2 46.56% | Top-3 58.05% | 12123 rows
+Nearest + pressure — Top-1 32.83% | Top-2 50.90% | Top-3 61.82% | 12123 rows
+Pressure + passing lane — Top-1 32.96% | Top-2 51.02% | Top-3 61.85% | 12123 rows
+Progression proxy (exploratory) — Top-1 33.18% | Top-2 51.69% | Top-3 62.34% | 12123 rows
+Crowding-aware — Top-1 32.91% | Top-2 50.89% | Top-3 61.73% | 12123 rows
+Crowding + lane — Top-1 32.90% | Top-2 50.94% | Top-3 61.68% | 12123 rows
+Sequence proxy (exploratory) — Top-1 32.80% | Top-2 51.02% | Top-3 61.78% | 12123 rows
+
+Demo: Inferred group 1; sender 26; recorded receiver 18; strategy Crowding + lane; top three [Player 21 (140, -180), Player 18 (-850, -180), Player 25 (-1010, 330)]
+Elapsed milliseconds: 4107
+Note: inferred formation clusters are deterministic under this implementation but are not verified official match IDs.

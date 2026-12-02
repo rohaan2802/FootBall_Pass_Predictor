@@ -1,0 +1,6 @@
+Inferred group 1; sender 26; recorded receiver 18; strategy Crowding + lane; top three [Player 21 (140, -180), Player 18 (-850, -180), Player 25 (-1010, 330)]
+1. Player 21 (140, -180)
+2. Player 18 (-850, -180)
+3. Player 25 (-1010, 330)
+4. Player 16 (-1240, -1410)
+5. Player 28 (-1550, 1430)

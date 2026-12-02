@@ -1,0 +1,13 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "java.project.sourcePaths": ["src/main/java", "src/test/java"],
+    "java.project.outputPath": "build",
+    "files.exclude": {
+      "**/*.class": true,
+      "build": true
+    }
+  }
+}
